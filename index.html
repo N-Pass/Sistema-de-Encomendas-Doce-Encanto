@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Encomendas - Doce Encanto</title>
+
+    <!-- Fontes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo-text">Doce Encanto</div>
+            <div class="nav-links">
+                <button onclick="router('home')" id="btn-home" class="active">Início</button>
+                <button onclick="router('form')" id="btn-form">Fazer Encomenda</button>
+                <button onclick="router('admin')" id="btn-admin">Painel Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. View Home -->
+        <section id="view-home" class="view-section active">
+            <div class="hero">
+                <h1>Sistema de Encomendas</h1>
+                <p>Solicite sua encomenda de bolos, tortas e doces artesanais de forma prática e rápida.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="router('form')">Fazer Encomenda</button>
+                    <button class="btn btn-secondary" onclick="router('admin')">Área Administrativa</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. View Formulário de Encomenda -->
+        <section id="view-form" class="view-section">
+            <div class="form-card">
+                <h2>Nova Encomenda</h2>
+
+                <form id="orderForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo *</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefone (WhatsApp) *</label>
+                        <input type="tel" id="phone" placeholder="(XX) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product">Produto Desejado *</label>
+                        <select id="product" required>
+                            <option value="">Selecione...</option>
+                            <option value="Bolo de chocolate">Bolo de chocolate</option>
+                            <option value="Bolo de morango">Bolo de morango</option>
+                            <option value="Torta de frutas vermelhas">Torta de frutas vermelhas</option>
+                            <option value="Brigadeiros gourmet">Brigadeiros gourmet</option>
+                            <option value="Caixa de doces para festa">Caixa de doces para festa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity">Quantidade *</label>
+                            <input type="number" id="quantity" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Data Desejada *</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Entrega *</label>
+
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="deliveryType" value="Retirada" checked>
+                                Retirada
+                            </label>
+
+                            <label>
+                                <input type="radio" name="deliveryType" value="Entrega">
+                                Entrega
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customization">Personalização (ex: escrita no bolo)</label>
+                        <input type="text" id="customization" placeholder="Feliz Aniversário Maria...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="obs">Observações Adicionais</label>
+                        <textarea id="obs" rows="3" placeholder="Detalhes adicionais..."></textarea>
+                    </div>
+
+                    <div id="form-error" class="error-msg">Por favor, corrija os erros antes de enviar.</div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Enviar Solicitação</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. View Painel Administrativo -->
+        <section id="view-admin" class="view-section">
+            <div class="admin-header">
+                <h2>Pedidos Recebidos</h2>
+                <button class="btn btn-danger" onclick="clearAllOrders()">Limpar Tudo</button>
+            </div>
+
+            <div id="orders-container" class="orders-grid">
+                <!-- Os pedidos serão inseridos aqui via JavaScript -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Elemento para Notificações -->
+    <div id="toast">Mensagem aqui</div>
+
+    <!-- JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>
